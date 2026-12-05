@@ -365,14 +365,24 @@ img { max-width: 100%; display: block; }
 .guest-skip:focus { transform: none; }
 
 .guest-header {
-  min-height: 72px;
+  min-height: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 20px 16px;
+  padding: 36px 20px 12px;
   background: transparent;
   position: relative;
   z-index: 2;
+}
+.guest-header .guest-mark {
+  width: 108px;
+  height: 108px;
+  border: 1px solid rgba(243, 235, 221, 0.45);
+  box-shadow: 0 0 28px rgba(243, 235, 221, 0.08);
+}
+.guest-header .guest-mark .birthday-icon {
+  width: 82%;
+  height: 82%;
 }
 .guest-mark {
   text-decoration: none;
