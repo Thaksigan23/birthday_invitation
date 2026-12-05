@@ -1112,12 +1112,19 @@ img { max-width: 100%; display: block; }
     overflow: visible;
     min-height: 100dvh;
     min-height: 100svh;
+    /* Tall page + cover was zooming the floral; paint it on a viewport layer instead. */
+    background: transparent;
+  }
+  .phone-screen:before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background:
       linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(196, 30, 58, 0.18) 45%, rgba(0, 0, 0, 0.7)),
-      var(--floral-phone) center/cover no-repeat,
+      var(--floral-phone) center / cover no-repeat,
       var(--black);
-    /* fixed backgrounds feel broken / sticky on iOS Safari */
-    background-attachment: scroll;
   }
   body {
     background: var(--black);
