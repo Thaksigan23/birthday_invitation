@@ -14,8 +14,8 @@
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Montserrat', system-ui, sans-serif;
   --section-space: clamp(56px, 8vw, 96px);
-  --floral-desk: url('images/red-floral-desktop.png');
-  --floral-phone: url('images/red-floral-phone.png');
+  --floral-desk: url('images/kesavan-floral-desktop-v2.png');
+  --floral-phone: url('images/kesavan-floral-phone-v2.png');
 }
 
 * { box-sizing: border-box; }
