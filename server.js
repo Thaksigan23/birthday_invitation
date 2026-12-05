@@ -12,6 +12,11 @@ const types = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.ics': 'text/calendar',
+  '.mp3': 'audio/mpeg',
+  '.mpeg': 'audio/mpeg',
+  '.m4a': 'audio/mp4',
+  '.ogg': 'audio/ogg',
+  '.wav': 'audio/wav',
 };
 
 http

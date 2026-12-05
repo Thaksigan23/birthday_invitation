@@ -334,7 +334,9 @@ function cueMusicFromStart() {
   if (!audio) return;
   const apply = () => {
     try {
-      audio.currentTime = MUSIC_START_SEC;
+      if (Number.isFinite(audio.duration) && audio.duration > MUSIC_START_SEC) {
+        audio.currentTime = MUSIC_START_SEC;
+      }
     } catch {
       // ReadyState may still be too early on some browsers.
     }
@@ -346,8 +348,13 @@ function cueMusicFromStart() {
 function startMusic() {
   if (!audio || pausedByGuest) return;
   audio.volume = 0.35;
+  // Force a fresh load so a cached old track cannot keep playing.
+  if (!audio.dataset.cued) {
+    audio.dataset.cued = '1';
+    audio.load();
+  }
   cueMusicFromStart();
-  audio.play().catch(() => {});
+  audio.play().then(() => cueMusicFromStart()).catch(() => {});
 }
 
 async function toggleMusic() {
@@ -402,12 +409,24 @@ audio?.addEventListener('ended', () => {
   audio.play().catch(() => {});
 });
 
+function lockOpeningView() {
+  if (!opening || opening.hidden) return;
+  if (phoneScreen) phoneScreen.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  // Avoid hash targets (e.g. #welcome) pulling the start screen out of place.
+  if (location.hash && location.hash !== '#') {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+}
+
 scalePhone();
 spawnBirthdayFires();
 setupDockObserver();
+lockOpeningView();
 window.addEventListener('resize', () => {
   scalePhone();
   spawnBirthdayFires();
+  lockOpeningView();
 });
 renderCountdown();
 setInterval(renderCountdown, 1000);

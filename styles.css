@@ -127,26 +127,21 @@ img { max-width: 100%; display: block; }
   flex: 1;
   min-height: 0;
   border: 0;
-  background: #3d0c14;
+  /* Starting floral stays locked to the phone viewport (does not scroll away). */
+  background:
+    linear-gradient(180deg, rgba(61, 12, 20, 0.22), rgba(61, 12, 20, 0.45) 50%, rgba(42, 10, 16, 0.55)),
+    var(--floral-phone) center/cover no-repeat,
+    #3d0c14;
   overflow: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
   scrollbar-color: #a86a7266 #2a0a10;
   border-radius: 0;
+  overscroll-behavior: none;
 }
-/* Locked starting floral — same from open screen through the whole invite. */
-.phone-ambient {
-  position: sticky;
-  top: 0;
-  height: 100%;
-  width: 100%;
-  margin-bottom: -100%;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(61, 12, 20, 0.22), rgba(61, 12, 20, 0.45) 50%, rgba(42, 10, 16, 0.55)),
-    var(--floral-phone) center/cover no-repeat,
-    #3d0c14;
+/* Lock scroll on the starting opening screen. */
+.phone-screen:has(#opening:not([hidden])) {
+  overflow: hidden;
 }
 .desktop-phone-bottom {
   height: 25px;
@@ -189,15 +184,18 @@ img { max-width: 100%; display: block; }
   flex-direction: column;
 }
 .opening {
-  flex: 1;
+  flex: 1 0 auto;
   min-height: 100%;
+  box-sizing: border-box;
   display: grid;
   place-items: center;
   text-align: center;
-  padding: 72px 22px 40px;
+  padding: 48px 22px 36px;
   position: relative;
   isolation: isolate;
   background: transparent;
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 .opening-inner {
   width: min(100%, 360px);
@@ -857,8 +855,9 @@ img { max-width: 100%; display: block; }
 }
 
 @media (min-width: 1024px) {
-  /* Keep the dock visible inside the phone mockup */
-  .desktop-phone .invitation-mobile-dock { display: block; }
+  /* No mobile navbar on laptop / desktop phone mockup */
+  .invitation-mobile-dock,
+  .desktop-phone .invitation-mobile-dock { display: none !important; }
 }
 
 /* Birthday fires — rising candle flames & sparks (above content, always visible) */
@@ -1077,7 +1076,11 @@ img { max-width: 100%; display: block; }
 
 /* Mobile: full-bleed, no phone chrome */
 @media (max-width: 1023px) {
-  body { overflow: auto; }
+  body { overflow: auto; overscroll-behavior: none; }
+  body:has(#opening:not([hidden])) {
+    overflow: hidden;
+    height: 100svh;
+  }
   .desktop-stage {
     position: static;
     display: block;
@@ -1105,20 +1108,27 @@ img { max-width: 100%; display: block; }
   .phone-screen {
     overflow: visible;
     min-height: 100svh;
-    background: #3d0c14;
-  }
-  .phone-ambient {
-    position: fixed;
-    inset: 0;
-    height: auto;
-    width: auto;
-    margin-bottom: 0;
-    z-index: 0;
+    background:
+      linear-gradient(180deg, rgba(61, 12, 20, 0.22), rgba(61, 12, 20, 0.45) 50%, rgba(42, 10, 16, 0.55)),
+      var(--floral-phone) center/cover no-repeat,
+      #3d0c14;
+    background-attachment: fixed, fixed, scroll;
   }
   body {
     background: #3d0c14;
   }
-  .opening { min-height: 100svh; flex: none; }
+  .phone-screen:has(#opening:not([hidden])) {
+    overflow: hidden;
+    height: 100svh;
+    min-height: 100svh;
+  }
+  .opening {
+    min-height: 100svh;
+    height: 100svh;
+    max-height: 100svh;
+    flex: none;
+    overflow: hidden;
+  }
   .galaxy-transition {
     position: fixed;
   }
