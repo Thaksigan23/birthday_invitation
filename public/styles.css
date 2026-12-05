@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --red: #8a2230;
   --red-deep: #4a1018;
   --red-mid: #651821;
@@ -12,8 +12,8 @@
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Montserrat', system-ui, sans-serif;
   --section-space: clamp(56px, 8vw, 96px);
-  --floral-desk: url('public/images/red-floral-desktop.png');
-  --floral-phone: url('public/images/red-floral-phone.png');
+  --floral-desk: url('images/red-floral-desktop.png');
+  --floral-phone: url('images/red-floral-phone.png');
 }
 
 * { box-sizing: border-box; }

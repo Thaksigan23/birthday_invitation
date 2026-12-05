@@ -10,7 +10,16 @@ node server.js
 
 Then open http://localhost:5174/
 
-Or open `index.html` directly in a browser.
+Or open `public/index.html` directly in a browser.
+
+## Deploy (Vercel)
+
+This is a static site. Vercel serves the `public/` folder.
+
+1. Import the GitHub repo in Vercel
+2. Leave Framework Preset as **Other**
+3. Output / publish directory: `public` (default)
+4. Deploy
 
 ## Inside the invitation
 

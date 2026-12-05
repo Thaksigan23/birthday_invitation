@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const root = __dirname;
+const root = path.join(__dirname, 'public');
 const types = {
   '.html': 'text/html',
   '.css': 'text/css',
