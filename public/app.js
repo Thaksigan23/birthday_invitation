@@ -215,10 +215,17 @@ function setupClickSounds() {
   });
 }
 
-openButton.addEventListener('click', () => {
+const AUTO_OPEN_MS = 10000;
+let autoOpenTimer = 0;
+
+function openInvitation() {
   if (openingRequested) return;
   openingRequested = true;
-  openButton.disabled = true;
+  if (autoOpenTimer) {
+    window.clearTimeout(autoOpenTimer);
+    autoOpenTimer = 0;
+  }
+  if (openButton) openButton.disabled = true;
 
   if (reducedMotion) {
     showInvitation();
@@ -226,7 +233,10 @@ openButton.addEventListener('click', () => {
   }
 
   playGalaxyTransition();
-});
+}
+
+openButton?.addEventListener('click', openInvitation);
+autoOpenTimer = window.setTimeout(openInvitation, AUTO_OPEN_MS);
 
 const butterflyLayer = document.getElementById('birthday-butterflies');
 const butterflyLayerPhone = document.getElementById('birthday-butterflies-phone');
