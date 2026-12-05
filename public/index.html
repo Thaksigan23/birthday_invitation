@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="theme-color" content="#4a1018"/>
+  <meta name="theme-color" content="#050505"/>
   <meta name="description" content="Join us in celebrating Kesavan’s 50th birthday on Sunday, 20 December 2026 at 5:00 PM in Murukanoor, Vavuniya."/>
   <meta name="author" content="Techloom"/>
 
@@ -28,8 +28,8 @@
   <meta name="twitter:image" content="https://raw.githubusercontent.com/Thaksigan23/birthday_invitation/main/public/images/og-banner.jpg"/>
   <meta name="twitter:image:alt" content="Kesavan’s 50th Birthday invitation banner"/>
 
-  <link rel="icon" href="images/birthday-cake.png" type="image/png"/>
-  <link rel="apple-touch-icon" href="images/og-banner.jpg"/>
+  <link rel="icon" href="images/favicon.png" type="image/png"/>
+  <link rel="apple-touch-icon" href="images/invite-logo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
@@ -38,16 +38,16 @@
 </head>
 <body>
   <div class="desktop-stage" id="stage">
-    <div class="birthday-fires" id="birthday-fires" aria-hidden="true"></div>
+    <div class="invitation-butterflies" id="birthday-butterflies" aria-hidden="true"></div>
     <div class="desktop-phone" style="--phone-scale:1">
       <div class="desktop-phone-top" aria-hidden="true"><span></span><i></i></div>
       <div class="phone-screen" id="phone-screen">
-        <div class="birthday-fires birthday-fires-phone" id="birthday-fires-phone" aria-hidden="true"></div>
+        <div class="invitation-butterflies invitation-butterflies-phone" id="birthday-butterflies-phone" aria-hidden="true"></div>
         <main>
           <section class="opening" id="opening" aria-label="Birthday invitation opening">
             <div class="opening-inner">
               <div class="opening-mark" aria-hidden="true">
-                <img class="birthday-icon" src="images/birthday-cake.png" alt="" width="512" height="512"/>
+                <img class="birthday-icon" src="images/invite-logo.png" alt="" width="512" height="512"/>
               </div>
               <p class="opening-eyebrow">An evening of celebration</p>
               <h1>Kesavan</h1>
@@ -71,7 +71,7 @@
 
             <header class="guest-header">
               <a href="#welcome" class="guest-mark" aria-label="Kesavan, back to welcome">
-                <img class="birthday-icon" src="images/birthday-cake.png" alt="" width="512" height="512"/>
+                <img class="birthday-icon" src="images/invite-logo.png" alt="" width="512" height="512"/>
               </a>
             </header>
 
@@ -168,7 +168,7 @@
                 <h2 id="venue-title">15/1 Murukanoor</h2>
                 <p class="guest-copy">Join us for an evening of celebration as we honour fifty years of life, love, and togetherness.</p>
                 <p class="guest-venue-location">15/1 Murukanoor · Vavuniya, Sri Lanka<br/>Sunday, 20 December 2026 · 5:00 PM</p>
-                <a class="guest-button guest-button-dark" href="https://www.google.com/maps/search/?api=1&amp;query=15%2F1+Murukanoor+Vavuniya" target="_blank" rel="noopener noreferrer">View on Google Maps <span aria-hidden="true">↗</span></a>
+                <a class="guest-button guest-button-dark" href="https://maps.app.goo.gl/bZnFvGbwrtx8Ret16?g_st=ic" target="_blank" rel="noopener noreferrer">View on Google Maps <span aria-hidden="true">↗</span></a>
               </div>
             </section>
 
@@ -184,7 +184,7 @@
 
             <footer class="guest-footer">
               <span class="guest-mark" aria-hidden="true">
-                <img class="birthday-icon" src="images/birthday-cake.png" alt="" width="512" height="512"/>
+                <img class="birthday-icon" src="images/invite-logo.png" alt="" width="512" height="512"/>
               </span>
               <p>With love, from our family to yours.</p>
               <div class="guest-credit">
@@ -219,7 +219,7 @@
                 </button>
               </nav>
             </div>
-            <audio id="birthday-audio" src="audio/birthday-song.mp3?v=2" preload="auto"></audio>
+            <audio id="birthday-audio" src="audio/birthday-song.m4a?v=3" preload="auto"></audio>
           </div>
         </main>
       </div>
@@ -229,5 +229,10 @@
   </div>
 
   <script src="app.js"></script>
+  <!-- Vercel Web Analytics (static HTML) -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
