@@ -6,7 +6,6 @@ const invite = document.getElementById('invite');
 const galaxy = document.getElementById('galaxy');
 const galaxyCanvas = document.getElementById('galaxy-canvas');
 const openButton = document.getElementById('open-invite');
-const saveButton = document.getElementById('save-date');
 const countdownEl = document.getElementById('countdown');
 const phone = document.querySelector('.desktop-phone');
 const phoneScreen = document.getElementById('phone-screen');
@@ -45,26 +44,6 @@ function renderCountdown() {
         `<div><strong>${String(time[unit]).padStart(2, '0')}</strong><span>${unit}</span></div>`,
     )
     .join('');
-}
-
-function calendarEvent() {
-  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z/, 'Z');
-  return [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Techloom//Kesavan 50th Birthday//EN',
-    'CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT',
-    'UID:kesavan-50th-20261220@techloom.ai',
-    `DTSTAMP:${stamp}`,
-    'DTSTART:20261220T113000Z',
-    'SUMMARY:Kesavan — 50th Birthday',
-    'LOCATION:15/1 Murukanoor, Vavuniya',
-    'DESCRIPTION:Join us in celebrating Kesavan’s 50th birthday. All times are Sri Lanka time.',
-    'END:VEVENT',
-    'END:VCALENDAR',
-    '',
-  ].join('\r\n');
 }
 
 function scalePhone() {
@@ -218,16 +197,6 @@ openButton.addEventListener('click', () => {
   }
 
   playGalaxyTransition();
-});
-
-saveButton.addEventListener('click', () => {
-  const blob = new Blob([calendarEvent()], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'kesavan-50th-birthday.ics';
-  link.click();
-  URL.revokeObjectURL(url);
 });
 
 const fireLayer = document.getElementById('birthday-fires');

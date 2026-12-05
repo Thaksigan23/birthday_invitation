@@ -27,7 +27,7 @@ This is a static site. Vercel serves the `public/` folder.
 - Welcome hero with portrait artwork
 - Introduction
 - Live countdown
-- Celebration details + Save the date calendar download
+- Celebration details
 - Photo moments
 - Venue / directions / call
 - Closing + Techloom credit
