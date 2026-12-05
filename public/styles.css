@@ -19,14 +19,23 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-html, body { margin: 0; min-height: 100%; }
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+html, body { margin: 0; min-height: 100%; min-height: 100dvh; }
 body {
   font-family: var(--sans);
   background: var(--black);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
+  padding:
+    env(safe-area-inset-top, 0px)
+    env(safe-area-inset-right, 0px)
+    0
+    env(safe-area-inset-left, 0px);
 }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
 a { color: inherit; }
@@ -305,7 +314,8 @@ img { max-width: 100%; display: block; }
   font-weight: 400;
   line-height: 1.6;
   overflow: clip;
-  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  /* Clear the floating dock + iPhone home indicator / Safari chrome. */
+  padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
   isolation: isolate;
 }
 .guest-site h1,
@@ -369,7 +379,7 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 36px 20px 12px;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 20px 12px;
   background: transparent;
   position: relative;
   z-index: 2;
@@ -439,7 +449,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
   text-align: center;
   gap: 42px;
-  padding: 12px 24px 72px;
+  padding: 12px 24px 88px;
   background: transparent;
 }
 .guest-hero-copy { max-width: 420px; }
@@ -786,10 +796,12 @@ img { max-width: 100%; display: block; }
 .invitation-mobile-dock {
   display: none;
   position: fixed;
-  left: max(8px, env(safe-area-inset-left));
-  right: max(8px, env(safe-area-inset-right));
-  bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px));
+  left: max(12px, env(safe-area-inset-left, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  /* Sit above iPhone home indicator + Safari bottom chrome. */
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   z-index: 30;
+  padding-bottom: 0;
 }
 .invitation-mobile-dock nav {
   display: flex;
@@ -1057,17 +1069,24 @@ img { max-width: 100%; display: block; }
   .invitation-butterflies { display: none; }
 }
 
-/* Mobile: full-bleed, no phone chrome */
+/* Mobile: full-bleed, no phone chrome — iPhone Safari safe areas */
 @media (max-width: 1023px) {
-  body { overflow: auto; overscroll-behavior: none; }
+  body {
+    overflow: auto;
+    overscroll-behavior-y: none;
+    padding: 0;
+    -webkit-overflow-scrolling: touch;
+  }
   body:has(#opening:not([hidden])) {
     overflow: hidden;
+    height: 100dvh;
     height: 100svh;
   }
   .desktop-stage {
     position: static;
     display: block;
     padding: 0;
+    min-height: 100dvh;
     min-height: 100svh;
   }
   .desktop-stage:before,
@@ -1080,6 +1099,7 @@ img { max-width: 100%; display: block; }
   .desktop-phone {
     width: 100%;
     height: auto;
+    min-height: 100dvh;
     min-height: 100svh;
     padding: 0;
     border: 0;
@@ -1090,30 +1110,56 @@ img { max-width: 100%; display: block; }
   }
   .phone-screen {
     overflow: visible;
+    min-height: 100dvh;
     min-height: 100svh;
     background:
       linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(196, 30, 58, 0.18) 45%, rgba(0, 0, 0, 0.7)),
       var(--floral-phone) center/cover no-repeat,
       var(--black);
-    background-attachment: fixed, fixed, scroll;
+    /* fixed backgrounds feel broken / sticky on iOS Safari */
+    background-attachment: scroll;
   }
   body {
     background: var(--black);
   }
   .phone-screen:has(#opening:not([hidden])) {
     overflow: hidden;
+    height: 100dvh;
     height: 100svh;
+    min-height: 100dvh;
     min-height: 100svh;
   }
   .opening {
+    min-height: 100dvh;
     min-height: 100svh;
+    height: 100dvh;
     height: 100svh;
+    max-height: 100dvh;
     max-height: 100svh;
     flex: none;
     overflow: hidden;
+    padding-top: calc(48px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+  }
+  .guest-header {
+    padding-top: calc(18px + env(safe-area-inset-top, 0px));
+  }
+  .guest-hero {
+    padding-bottom: 110px;
+  }
+  .guest-art-panel {
+    margin-bottom: 48px;
+  }
+  .guest-section {
+    padding-left: max(22px, env(safe-area-inset-left, 0px));
+    padding-right: max(22px, env(safe-area-inset-right, 0px));
+  }
+  .invitation-mobile-dock {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
   .galaxy-transition {
     position: fixed;
+    inset: 0;
   }
   .invitation-butterflies,
   .invitation-butterflies-phone {
