@@ -186,6 +186,35 @@ function playGalaxyTransition() {
   frame = requestAnimationFrame(draw);
 }
 
+const clickAudio = new Audio('audio/ui-click.wav');
+clickAudio.preload = 'auto';
+clickAudio.volume = 0.45;
+
+function playClickSound() {
+  try {
+    const tap = clickAudio.cloneNode();
+    tap.volume = clickAudio.volume;
+    tap.play().catch(() => {});
+  } catch {
+    // Ignore autoplay restrictions until the guest interacts.
+  }
+}
+
+function setupClickSounds() {
+  const targets = document.querySelectorAll(
+    '.opening-button, .guest-button, .music-control, .invitation-mobile-dock a',
+  );
+  targets.forEach((el) => {
+    el.addEventListener(
+      'pointerdown',
+      () => {
+        playClickSound();
+      },
+      {passive: true},
+    );
+  });
+}
+
 openButton.addEventListener('click', () => {
   if (openingRequested) return;
   openingRequested = true;
@@ -199,93 +228,86 @@ openButton.addEventListener('click', () => {
   playGalaxyTransition();
 });
 
-const fireLayer = document.getElementById('birthday-fires');
-const fireLayerPhone = document.getElementById('birthday-fires-phone');
+const butterflyLayer = document.getElementById('birthday-butterflies');
+const butterflyLayerPhone = document.getElementById('birthday-butterflies-phone');
 
-function flameSvg(id) {
+function butterflySvg() {
   return `
-<svg viewBox="0 0 48 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0%" stop-color="#ff6a1a"/>
-      <stop offset="45%" stop-color="#ffb347"/>
-      <stop offset="100%" stop-color="#fff2b0"/>
-    </linearGradient>
-  </defs>
-  <path d="M24 68c-8 0-14-5-14-12 0-10 7-16 10-24 1 6 4 9 8 9s6-4 6-10c6 8 10 16 10 25 0 7-6 12-20 12z" fill="url(#${id})"/>
-  <path d="M24 64c-4.5 0-8-2.8-8-7 0-6 4-10 6-15 1 4 2.5 6 5 6s3.5-2.5 3.5-6.5c3.5 5 5.5 10 5.5 15.5 0 4.2-3.5 7-12 7z" fill="#fff6c8" opacity=".85"/>
-  <rect x="21.5" y="66" width="5" height="6" rx="1.5" fill="#f3ebdd" opacity=".9"/>
+<svg viewBox="0 0 60 50" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g class="butterfly-left">
+    <path d="M30 25C12-5-5 1 9 23-2 35 16 49 30 27Z" fill="#ffffff"/>
+    <path d="M28 24C16 9 8 9 14 22m14 5C17 28 12 35 18 37" fill="none" stroke="#e23a52" stroke-width="1"/>
+  </g>
+  <g class="butterfly-right">
+    <path d="M30 25C48-5 65 1 51 23c11 12-7 26-21 4Z" fill="#e23a52"/>
+    <path d="M32 24C44 9 52 9 46 22m-14 5c11 1 16 8 10 10" fill="none" stroke="#ffffff" stroke-width="1"/>
+  </g>
+  <path d="M30 32V20m0 1-5-7m5 7 5-7" fill="none" stroke="#050505" stroke-width="1.5"/>
 </svg>`;
 }
 
-function spawnBirthdayFiresInto(layer, {flames = 14, sparks = 24, prefix = 'flame', compact = false} = {}) {
+function spawnButterfliesInto(layer, {count = 10, compact = false} = {}) {
   if (!layer) return;
   layer.innerHTML = '';
-  // Spread across the full width so the effect is obvious on phone + mobile.
-  // Compact (phone): keep flames mostly at the sides so text stays clear.
-  const slots = compact
-    ? [10, 88, 18, 82]
-    : [5, 12, 20, 28, 36, 44, 52, 60, 68, 76, 84, 92, 8, 88, 16, 80];
+  if (count <= 0) return;
 
-  for (let i = 0; i < flames; i += 1) {
-    const flame = document.createElement('span');
-    flame.className = 'birthday-flame';
-    flame.innerHTML = flameSvg(`${prefix}-${i}`);
-    const left = slots[i % slots.length];
-    const size = (compact ? 22 : 34) + (i % 5) * (compact ? 3 : 7);
-    const duration = 5.5 + (i % 6) * 0.9;
-    const delay = -(i * 0.45);
-    const drift = (i % 2 === 0 ? 1 : -1) * (10 + (i % 5) * 12);
-    flame.style.left = `${left}%`;
-    flame.style.setProperty('--size', `${size}px`);
-    flame.style.setProperty('--duration', `${duration}s`);
-    flame.style.setProperty('--delay', `${delay}s`);
-    flame.style.setProperty('--drift', `${drift}px`);
-    flame.style.setProperty('--opacity', `${0.28 + (i % 4) * 0.06}`);
-    layer.appendChild(flame);
-  }
+  const lefts = compact
+    ? [8, 88, 16, 78, 28, 68, 12, 84, 40, 60]
+    : [4, 86, 18, 68, 35, 93, 8, 53, 79, 25, 44, 61, 12, 89];
 
-  for (let i = 0; i < sparks; i += 1) {
-    const spark = document.createElement('span');
-    spark.className = 'birthday-spark';
-    const left = 4 + ((i * 11) % 92);
-    const size = (compact ? 5 : 6) + (i % 4) * 2;
-    const duration = 3.8 + (i % 8) * 0.55;
-    const delay = -(i * 0.22);
-    const drift = (i % 2 === 0 ? 1 : -1) * (16 + (i % 6) * 14);
-    spark.style.left = `${left}%`;
-    spark.style.setProperty('--size', `${size}px`);
-    spark.style.setProperty('--duration', `${duration}s`);
-    spark.style.setProperty('--delay', `${delay}s`);
-    spark.style.setProperty('--drift', `${drift}px`);
-    layer.appendChild(spark);
+  for (let i = 0; i < count; i += 1) {
+    const butterfly = document.createElement('span');
+    butterfly.className = `cream-butterfly butterfly-${i}`;
+    butterfly.setAttribute('aria-hidden', 'true');
+    butterfly.innerHTML = butterflySvg();
+    const size = (compact ? 34 : 42) + (i % 4) * 8;
+    butterfly.style.left = `${lefts[i % lefts.length]}%`;
+    butterfly.style.top = `${10 + ((i * 15) % 72)}%`;
+    butterfly.style.width = `${size}px`;
+    butterfly.style.height = `${size}px`;
+    butterfly.style.setProperty('--flight-duration', `${9 + (i % 5)}s`);
+    butterfly.style.setProperty('--flight-delay', `${-(i * 1.1)}s`);
+    // Wide roaming paths like the blue wedding invite.
+    butterfly.style.setProperty('--travel-x', `${i % 2 === 0 ? -18 : 16}vw`);
+    butterfly.style.setProperty('--travel-y', `${i % 3 === 0 ? -14 : 10}vh`);
+    butterfly.style.setProperty('--escape-x', `${i % 2 === 0 ? -22 : 22}vw`);
+    layer.appendChild(butterfly);
   }
 }
 
-function spawnBirthdayFires() {
-  // Always spawn visibly — even if OS reduced-motion is on, keep a gentler set.
+function spawnButterflies() {
   const desktop = window.innerWidth >= 1024;
-  const gentle = reducedMotion;
-  // Stage (outside phone) can stay richer on desktop; skip on mobile to avoid doubling.
-  const outer = desktop
-    ? {flames: gentle ? 6 : 12, sparks: gentle ? 10 : 20, prefix: 'stage-flame'}
-    : {flames: 0, sparks: 0, prefix: 'stage-flame'};
-  // Inside the phone / mobile view: keep a minimal flying effect.
-  const inner = {
-    flames: gentle ? 3 : 4,
-    sparks: gentle ? 4 : 6,
-    prefix: 'phone-flame',
-    compact: true,
-  };
+  // Always show a clear flying set; skip only when OS reduced-motion is on.
+  if (reducedMotion) {
+    spawnButterfliesInto(butterflyLayer, {count: 0});
+    spawnButterfliesInto(butterflyLayerPhone, {count: 0});
+    return;
+  }
+  const outer = desktop ? 14 : 0;
+  const inner = desktop ? 10 : 12;
+  spawnButterfliesInto(butterflyLayer, {count: outer});
+  spawnButterfliesInto(butterflyLayerPhone, {count: inner, compact: true});
+}
 
-  spawnBirthdayFiresInto(fireLayer, outer);
-  spawnBirthdayFiresInto(fireLayerPhone, inner);
+function setupButterflyScatter() {
+  const scatter = (event) => {
+    document.querySelectorAll('.cream-butterfly:not(.is-fleeing)').forEach((butterfly) => {
+      const rect = butterfly.getBoundingClientRect();
+      const dx = event.clientX - rect.x - rect.width / 2;
+      const dy = event.clientY - rect.y - rect.height / 2;
+      if (Math.hypot(dx, dy) < 48) {
+        butterfly.classList.add('is-fleeing');
+        window.setTimeout(() => butterfly.classList.remove('is-fleeing'), 4200);
+      }
+    });
+  };
+  window.addEventListener('pointerdown', scatter, {passive: true});
 }
 
 const audio = document.getElementById('birthday-audio');
 const musicToggle = document.getElementById('music-toggle');
 const dockLinks = [...document.querySelectorAll('.invitation-mobile-dock a[data-section]')];
-const MUSIC_START_SEC = 25;
+const MUSIC_START_SEC = 0;
 let pausedByGuest = false;
 
 function setMusicPlaying(isPlaying) {
@@ -389,12 +411,14 @@ function lockOpeningView() {
 }
 
 scalePhone();
-spawnBirthdayFires();
+spawnButterflies();
+setupButterflyScatter();
+setupClickSounds();
 setupDockObserver();
 lockOpeningView();
 window.addEventListener('resize', () => {
   scalePhone();
-  spawnBirthdayFires();
+  spawnButterflies();
   lockOpeningView();
 });
 renderCountdown();

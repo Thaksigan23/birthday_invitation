@@ -15,6 +15,7 @@ const types = {
   '.mp3': 'audio/mpeg',
   '.mpeg': 'audio/mpeg',
   '.m4a': 'audio/mp4',
+  '.mp4': 'audio/mp4',
   '.ogg': 'audio/ogg',
   '.wav': 'audio/wav',
 };

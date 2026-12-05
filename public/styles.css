@@ -1,13 +1,15 @@
 ﻿:root {
-  --red: #8a2230;
-  --red-deep: #4a1018;
-  --red-mid: #651821;
-  --red-soft: #a53a46;
-  --cream: #f3ebdd;
-  --cream-soft: #fff7ec;
-  --ink: #f4ebe0;
-  --muted: #d2b8b4;
-  --line: rgba(243, 235, 221, 0.18);
+  --black: #050505;
+  --black-soft: #0d0d0d;
+  --red: #c41e3a;
+  --red-deep: #8b0000;
+  --red-mid: #a01428;
+  --red-soft: #e23a52;
+  --cream: #f5f5f5;
+  --cream-soft: #ffffff;
+  --ink: #f5f5f5;
+  --muted: #b8b0b0;
+  --line: rgba(255, 255, 255, 0.14);
   --script: 'Great Vibes', 'Segoe Script', cursive;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Montserrat', system-ui, sans-serif;
@@ -21,7 +23,7 @@ html { scroll-behavior: smooth; }
 html, body { margin: 0; min-height: 100%; }
 body {
   font-family: var(--sans);
-  background: #2a0a10;
+  background: var(--black);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
@@ -49,7 +51,7 @@ img { max-width: 100%; display: block; }
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: var(--floral-desk) center/cover no-repeat, #2a0a10;
+  background: var(--floral-desk) center/cover no-repeat, var(--black);
   transform: scale(1.02);
 }
 .desktop-stage:after {
@@ -58,8 +60,8 @@ img { max-width: 100%; display: block; }
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 50% 45%, rgba(74, 16, 24, 0.18), rgba(42, 10, 16, 0.55) 70%),
-    linear-gradient(180deg, rgba(42, 10, 16, 0.2), rgba(42, 10, 16, 0.45));
+    radial-gradient(ellipse at 50% 45%, rgba(196, 30, 58, 0.22), rgba(0, 0, 0, 0.72) 72%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.62));
   pointer-events: none;
 }
 .desktop-phone {
@@ -70,10 +72,10 @@ img { max-width: 100%; display: block; }
   width: 384px;
   height: 880px;
   padding: 10px;
-  border: 2px solid #c5c9c8;
+  border: 2px solid #3a3a3a;
   border-radius: 49px;
-  background: linear-gradient(120deg, #211116, #0d0507 55%, #2a1418);
-  box-shadow: 0 30px 85px #0009, 0 0 0 3px #14080a, inset 0 0 0 1px #ffffff25;
+  background: linear-gradient(120deg, #141414, #050505 55%, #1a0a0c);
+  box-shadow: 0 30px 85px #000c, 0 0 0 3px #000, inset 0 0 0 1px #ffffff18;
   transform: scale(var(--phone-scale, 1));
   transform-origin: center;
 }
@@ -99,7 +101,7 @@ img { max-width: 100%; display: block; }
   height: 34px;
   flex-shrink: 0;
   border-radius: 38px 38px 0 0;
-  background: #1a0a0e;
+  background: #050505;
 }
 .desktop-phone-top span {
   position: absolute;
@@ -129,13 +131,13 @@ img { max-width: 100%; display: block; }
   border: 0;
   /* Starting floral stays locked to the phone viewport (does not scroll away). */
   background:
-    linear-gradient(180deg, rgba(61, 12, 20, 0.22), rgba(61, 12, 20, 0.45) 50%, rgba(42, 10, 16, 0.55)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(196, 30, 58, 0.18) 45%, rgba(0, 0, 0, 0.7)),
     var(--floral-phone) center/cover no-repeat,
-    #3d0c14;
+    var(--black);
   overflow: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
-  scrollbar-color: #a86a7266 #2a0a10;
+  scrollbar-color: #c41e3a66 #050505;
   border-radius: 0;
   overscroll-behavior: none;
 }
@@ -147,7 +149,7 @@ img { max-width: 100%; display: block; }
   height: 25px;
   flex-shrink: 0;
   border-radius: 0 0 38px 38px;
-  background: #1a0a0e;
+  background: #050505;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -161,18 +163,18 @@ img { max-width: 100%; display: block; }
 .desktop-caption {
   position: relative;
   margin: 0;
-  color: #f0d5c8;
+  color: #f0f0f0;
   font: 10px/1.5 var(--sans);
   letter-spacing: 0.2em;
   text-align: center;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
 }
 .desktop-caption span {
   display: block;
   font-size: 8px;
   letter-spacing: 0.18em;
   margin-top: 3px;
-  color: #d8b0a4;
+  color: #c41e3a;
 }
 
 /* Opening */
@@ -212,14 +214,14 @@ img { max-width: 100%; display: block; }
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #f7efe6;
+  background: transparent;
   box-shadow: 0 0 28px rgba(243, 235, 221, 0.08);
 }
 .opening-mark .birthday-icon {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  object-position: center center;
   display: block;
 }
 .opening-eyebrow {
@@ -271,17 +273,17 @@ img { max-width: 100%; display: block; }
   min-width: 190px;
   min-height: 48px;
   padding: 0 24px;
-  border: 1px solid rgba(243, 235, 221, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 30px;
   color: var(--cream);
   font: 500 12px/1 var(--sans);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  background: linear-gradient(125deg, rgba(138, 34, 48, 0.55), rgba(74, 16, 24, 0.72));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 24px rgba(165, 58, 70, 0.25);
+  background: linear-gradient(125deg, rgba(196, 30, 58, 0.75), rgba(0, 0, 0, 0.85));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 24px rgba(196, 30, 58, 0.35);
   animation: pulse 2s ease-in-out infinite;
 }
-.opening-button:hover { background: rgba(138, 34, 48, 0.85); }
+.opening-button:hover { background: rgba(196, 30, 58, 0.92); }
 .opening.is-departing {
   opacity: 0;
   transform: scale(0.96);
@@ -295,8 +297,8 @@ img { max-width: 100%; display: block; }
 
 /* Guest site — same starting floral bg as opening (from phone-screen) */
 .guest-site {
-  --ink: #f4ebe0;
-  --muted: #d2b8b4;
+  --ink: #f5f5f5;
+  --muted: #b8b0b0;
   position: relative;
   color: var(--ink);
   background: transparent;
@@ -324,7 +326,7 @@ img { max-width: 100%; display: block; }
   margin: 16px 0 12px;
 }
 .guest-site h2 { font-size: clamp(34px, 7vw, 48px); margin: 14px 0 22px; }
-.guest-site h2 em { font-weight: 400; color: #f0c9b0; }
+.guest-site h2 em { font-weight: 400; color: var(--red-soft); }
 .guest-site section { scroll-margin-top: 24px; }
 .guest-site p { margin-top: 0; }
 .guest-kicker {
@@ -357,7 +359,7 @@ img { max-width: 100%; display: block; }
   transform: translateY(-180%);
   z-index: 30;
   padding: 10px 18px;
-  background: #4a1018;
+  background: var(--red-deep);
   color: var(--cream);
 }
 .guest-skip:focus { transform: none; }
@@ -381,13 +383,13 @@ img { max-width: 100%; display: block; }
   display: inline-grid;
   place-items: center;
   overflow: hidden;
-  background: #f7efe6;
+  background: transparent;
 }
 .guest-mark .birthday-icon {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  object-position: center center;
   display: block;
 }
 
@@ -399,9 +401,9 @@ img { max-width: 100%; display: block; }
   min-height: 48px;
   padding: 12px 22px;
   text-decoration: none;
-  border: 1px solid rgba(243, 235, 221, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 30px;
-  background: linear-gradient(135deg, rgba(138, 34, 48, 0.55), rgba(74, 16, 24, 0.55));
+  background: linear-gradient(135deg, rgba(196, 30, 58, 0.7), rgba(0, 0, 0, 0.75));
   color: var(--cream);
   font-size: 12px;
   letter-spacing: 0.12em;
@@ -409,11 +411,11 @@ img { max-width: 100%; display: block; }
   transition: background .25s, transform .25s;
 }
 .guest-button:hover {
-  background: rgba(138, 34, 48, 0.9);
+  background: rgba(196, 30, 58, 0.95);
   transform: translateY(-2px);
 }
 .guest-button-dark {
-  background: linear-gradient(120deg, #8a2230, #4a1018);
+  background: linear-gradient(120deg, var(--red), var(--black));
   width: 100%;
   max-width: 320px;
 }
@@ -512,7 +514,7 @@ img { max-width: 100%; display: block; }
   height: 76px;
   stroke: currentColor;
   stroke-width: 0.8;
-  color: #f0c9b0;
+  color: var(--red-soft);
 }
 .guest-introduction { text-align: center; }
 .guest-introduction .guest-bloom { margin-bottom: 20px; }
@@ -615,7 +617,7 @@ img { max-width: 100%; display: block; }
 }
 .guest-date-display strong {
   font: 88px/1 var(--serif);
-  color: #f0c9b0;
+  color: var(--red-soft);
 }
 .guest-date-display > span {
   font-size: 18px;
@@ -674,7 +676,7 @@ img { max-width: 100%; display: block; }
   object-fit: contain;
   object-position: center center;
   border: 1px solid rgba(243, 235, 221, 0.2);
-  background: #b91c1c;
+  background: var(--red-deep);
   display: block;
 }
 .guest-media-grid-single img {
@@ -787,10 +789,10 @@ img { max-width: 100%; display: block; }
   min-width: 0;
   width: 100%;
   padding: 5px 4px;
-  border: 1px solid rgba(240, 201, 176, 0.35);
+  border: 1px solid rgba(196, 30, 58, 0.45);
   border-radius: 40px;
-  background: rgba(42, 10, 16, 0.94);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.92);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(10px);
 }
 .invitation-mobile-dock nav a,
@@ -802,7 +804,7 @@ img { max-width: 100%; display: block; }
   flex: 1;
   height: 44px;
   border-radius: 50%;
-  color: rgba(243, 235, 221, 0.82);
+  color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
   border: 0;
   background: transparent;
@@ -813,28 +815,28 @@ img { max-width: 100%; display: block; }
   height: 20px;
 }
 .invitation-mobile-dock nav a[aria-current="location"] {
-  color: #fff7ec;
-  background: linear-gradient(135deg, #a53a46, #651821);
-  box-shadow: inset 0 0 0 1px rgba(240, 201, 176, 0.35);
+  color: #fff;
+  background: linear-gradient(135deg, var(--red), var(--red-deep));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 .dock-divider {
   width: 1px;
   height: 22px;
   flex: 0 0 auto;
   margin: 0 2px;
-  background: rgba(243, 235, 221, 0.22);
+  background: rgba(255, 255, 255, 0.18);
 }
 .invitation-mobile-dock .music-control {
   flex: 0 0 44px;
   width: 44px;
-  color: #f0c9b0;
+  color: var(--red-soft);
 }
 .invitation-mobile-dock .music-control .icon-pause { display: none; }
 .invitation-mobile-dock .music-control.is-playing .icon-music { display: none; }
 .invitation-mobile-dock .music-control.is-playing .icon-pause { display: block; }
 .invitation-mobile-dock .music-control.is-playing {
-  background: rgba(138, 34, 48, 0.55);
-  color: #fff7ec;
+  background: rgba(196, 30, 58, 0.55);
+  color: #fff;
 }
 
 .desktop-phone .invitation-mobile-dock {
@@ -860,15 +862,15 @@ img { max-width: 100%; display: block; }
   .desktop-phone .invitation-mobile-dock { display: none !important; }
 }
 
-/* Birthday fires — rising candle flames & sparks (above content, always visible) */
-.birthday-fires {
+/* Ambient butterflies — blue-wedding flight paths, cream for birthday */
+.invitation-butterflies {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 6;
   pointer-events: none;
   overflow: hidden;
 }
-.birthday-fires-phone {
+.invitation-butterflies-phone {
   position: absolute;
   inset: 0;
   z-index: 18;
@@ -882,77 +884,55 @@ img { max-width: 100%; display: block; }
 .desktop-caption {
   z-index: 4;
 }
-.birthday-flame {
+.cream-butterfly {
   position: absolute;
-  bottom: -6%;
-  width: var(--size, 36px);
-  height: auto;
-  opacity: var(--opacity, 0.38);
-  filter: drop-shadow(0 0 10px rgba(255, 170, 70, 0.35));
-  animation-name: flame-rise;
-  animation-duration: var(--duration, 9s);
-  animation-delay: var(--delay, 0s);
-  animation-timing-function: ease-out;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: none;
+  opacity: 0.42;
+  filter: drop-shadow(0 0 6px rgba(255, 247, 236, 0.28));
+  animation-name: butterfly-roam;
+  animation-duration: var(--flight-duration, 10s);
+  animation-delay: var(--flight-delay, 0s);
+  animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   will-change: transform, opacity;
-  transform-origin: center bottom;
 }
-.birthday-flame svg {
+.cream-butterfly svg {
   display: block;
   width: 100%;
-  height: auto;
-  animation: flame-flicker 0.55s ease-in-out infinite alternate;
+  height: 100%;
+  overflow: visible;
 }
-.birthday-spark {
-  position: absolute;
-  bottom: -3%;
-  width: var(--size, 8px);
-  height: var(--size, 8px);
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff4c2 0%, #ffb14a 40%, transparent 72%);
-  box-shadow: 0 0 8px rgba(255, 190, 90, 0.4);
-  opacity: 0;
-  animation-name: spark-rise;
-  animation-duration: var(--duration, 7s);
-  animation-delay: var(--delay, 0s);
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform, opacity;
+.butterfly-left,
+.butterfly-right {
+  transform-origin: 30px 25px;
+  animation: butterfly-wing 0.55s ease-in-out infinite alternate;
+}
+.butterfly-right { animation-delay: -0.18s; }
+.cream-butterfly.is-fleeing {
+  animation: butterfly-flee 1.3s ease-in forwards;
 }
 
 @keyframes pulse {
-  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 16px rgba(165, 58, 70, 0.2); }
-  50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 28px rgba(240, 201, 176, 0.28); }
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 16px rgba(196, 30, 58, 0.25); }
+  50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 28px rgba(196, 30, 58, 0.45); }
 }
-@keyframes flame-rise {
-  0% {
-    transform: translate3d(0, 10vh, 0) scale(0.75);
-    opacity: 0;
-  }
-  8% { opacity: var(--opacity, 0.38); }
-  50% {
-    transform: translate3d(var(--drift, 18px), -40vh, 0) scale(1.05);
-    opacity: var(--opacity, 0.38);
-  }
-  100% {
-    transform: translate3d(calc(var(--drift, 18px) * 1.35), -115vh, 0) scale(0.6);
-    opacity: 0;
-  }
+@keyframes butterfly-roam {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-12deg) scale(1); }
+  25% { transform: translate3d(calc(var(--travel-x) * 0.55), calc(var(--travel-y) * 0.4), 0) rotate(14deg) scale(1.05); }
+  55% { transform: translate3d(var(--travel-x), var(--travel-y), 0) rotate(-8deg) scale(1); }
+  80% { transform: translate3d(calc(var(--travel-x) * 0.35), calc(var(--travel-y) * -0.25), 0) rotate(10deg) scale(0.96); }
 }
-@keyframes flame-flicker {
-  from { transform: scaleX(0.9) scaleY(1.08) rotate(-4deg); }
-  to { transform: scaleX(1.1) scaleY(0.92) rotate(4deg); }
+@keyframes butterfly-wing {
+  from { transform: scaleX(0.28); }
+  to { transform: scaleX(1); }
 }
-@keyframes spark-rise {
-  0% {
-    transform: translate3d(0, 5vh, 0) scale(0.35);
-    opacity: 0;
-  }
-  8% { opacity: 0.45; }
-  100% {
-    transform: translate3d(var(--drift, 30px), -110vh, 0) scale(0.15);
-    opacity: 0;
-  }
+@keyframes butterfly-flee {
+  0% { opacity: 0.85; transform: translate3d(0, 0, 0) rotate(-10deg); }
+  80%, 100% { opacity: 0; transform: translate3d(var(--escape-x, 20vw), -28vh, 0) rotate(28deg); }
 }
 
 /* Universe journey — red galaxy portal */
@@ -962,7 +942,7 @@ img { max-width: 100%; display: block; }
   z-index: 80;
   overflow: hidden;
   isolation: isolate;
-  background: radial-gradient(ellipse at 50% 48%, #6a1823, #2a0a10 60%, #140508);
+  background: radial-gradient(ellipse at 50% 48%, #c41e3a, #050505 58%, #000 85%);
   pointer-events: auto;
   cursor: progress;
   opacity: 0;
@@ -988,13 +968,13 @@ img { max-width: 100%; display: block; }
   background: conic-gradient(
     from 25deg at center,
     transparent,
-    rgba(165, 58, 70, 0.45),
+    rgba(196, 30, 58, 0.55),
     transparent 28%,
-    rgba(240, 201, 176, 0.28),
+    rgba(255, 255, 255, 0.18),
     transparent 53%,
-    rgba(138, 34, 48, 0.35),
+    rgba(139, 0, 0, 0.4),
     transparent 78%,
-    rgba(90, 24, 34, 0.4),
+    rgba(0, 0, 0, 0.55),
     transparent
   );
   filter: blur(28px);
@@ -1010,7 +990,7 @@ img { max-width: 100%; display: block; }
   margin: -35px;
   border: 1px solid rgba(243, 235, 221, 0.4);
   border-radius: 50%;
-  box-shadow: 0 0 55px 18px rgba(165, 58, 70, 0.35), inset 0 0 40px rgba(240, 201, 176, 0.28);
+  box-shadow: 0 0 55px 18px rgba(196, 30, 58, 0.45), inset 0 0 40px rgba(255, 255, 255, 0.18);
   animation: galaxy-arrive 2.5s ease-in forwards;
 }
 .galaxy-caption {
@@ -1064,14 +1044,7 @@ img { max-width: 100%; display: block; }
   .galaxy-nebula,
   .galaxy-portal,
   .galaxy-caption { animation: none; }
-  /* Keep a softer flying effect instead of removing it completely. */
-  .birthday-flame,
-  .birthday-spark {
-    animation-duration: 12s !important;
-  }
-  .birthday-flame svg {
-    animation: none !important;
-  }
+  .invitation-butterflies { display: none; }
 }
 
 /* Mobile: full-bleed, no phone chrome */
@@ -1109,13 +1082,13 @@ img { max-width: 100%; display: block; }
     overflow: visible;
     min-height: 100svh;
     background:
-      linear-gradient(180deg, rgba(61, 12, 20, 0.22), rgba(61, 12, 20, 0.45) 50%, rgba(42, 10, 16, 0.55)),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(196, 30, 58, 0.18) 45%, rgba(0, 0, 0, 0.7)),
       var(--floral-phone) center/cover no-repeat,
-      #3d0c14;
+      var(--black);
     background-attachment: fixed, fixed, scroll;
   }
   body {
-    background: #3d0c14;
+    background: var(--black);
   }
   .phone-screen:has(#opening:not([hidden])) {
     overflow: hidden;
@@ -1132,15 +1105,14 @@ img { max-width: 100%; display: block; }
   .galaxy-transition {
     position: fixed;
   }
-  /* On real phones, keep fires fixed over the viewport so they always fly through. */
-  .birthday-fires,
-  .birthday-fires-phone {
+  .invitation-butterflies,
+  .invitation-butterflies-phone {
     position: fixed;
     inset: 0;
     z-index: 18;
     overflow: hidden;
   }
-  .birthday-flame {
-    opacity: 0.36;
+  .cream-butterfly {
+    opacity: 0.38;
   }
 }
